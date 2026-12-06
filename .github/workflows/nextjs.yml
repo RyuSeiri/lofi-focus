@@ -76,15 +76,7 @@ jobs:
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
 
-      # This step is optional and can be used to deploy the site to GitHub Pages
-      - name: Generate sitemap
-        id: sitemap
-        uses: cicirello/generate-sitemap@v1
-        with:
-          base-url-path: https://xhs-downloader.github.io/
-          path-to-root: out/
-          exclude-paths: yandex_544dc89ff8c8f24c.html
-          sitemap-path: out/sitemap.xml
+      # This step is optional and can be used to deploy the site to GitHub Page
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
